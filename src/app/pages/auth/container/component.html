@@ -1,0 +1,134 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>Codly Pet</h1>
+      <p>Sistema de gestión de mascotas</p>
+    </div>
+
+    <mat-tab-group mat-align-tabs="center" animationDuration="300ms">
+      <mat-tab label="Iniciar Sesión">
+        <div class="tab-content">
+          <form [formGroup]="loginForm" (ngSubmit)="onLogin()">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Email</mat-label>
+              <input matInput type="email" formControlName="email" autocomplete="email" />
+              <mat-icon matSuffix>email</mat-icon>
+              <mat-error>{{ getErrorMessage(loginForm, 'email') }}</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Contraseña</mat-label>
+              <input
+                matInput
+                [type]="hidePassword() ? 'password' : 'text'"
+                formControlName="password"
+                autocomplete="current-password"
+              />
+              <button
+                mat-icon-button
+                matSuffix
+                type="button"
+                (click)="togglePasswordVisibility()"
+                [attr.aria-label]="'Hide password'"
+                [attr.aria-pressed]="hidePassword()"
+              >
+                <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+              </button>
+              <mat-error>{{ getErrorMessage(loginForm, 'password') }}</mat-error>
+            </mat-form-field>
+
+            <button
+              mat-raised-button
+              color="primary"
+              type="submit"
+              class="full-width auth-button"
+              [disabled]="!loginForm.valid || loading()"
+            >
+              @if (loading()) {
+              <mat-spinner diameter="20"></mat-spinner>
+              } @else {
+              <span>Iniciar sesión</span>
+              }
+            </button>
+          </form>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Registrarse">
+        <div class="tab-content">
+          <p class="register-info">
+            Crea tu cuenta con email y contraseña. Podrás completar tu perfil después del registro.
+          </p>
+          <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Email</mat-label>
+              <input matInput type="email" formControlName="email" autocomplete="email" />
+              <mat-icon matSuffix>email</mat-icon>
+              <mat-error>{{ getErrorMessage(registerForm, 'email') }}</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Contraseña</mat-label>
+              <input
+                matInput
+                [type]="hidePassword() ? 'password' : 'text'"
+                formControlName="password"
+                autocomplete="new-password"
+              />
+              <button
+                mat-icon-button
+                matSuffix
+                type="button"
+                (click)="togglePasswordVisibility()"
+                [attr.aria-label]="'Hide password'"
+                [attr.aria-pressed]="hidePassword()"
+              >
+                <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+              </button>
+              <mat-error>{{ getErrorMessage(registerForm, 'password') }}</mat-error>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Confirmar contraseña</mat-label>
+              <input
+                matInput
+                [type]="hideConfirmPassword() ? 'password' : 'text'"
+                formControlName="confirmPassword"
+                autocomplete="new-password"
+              />
+              <button
+                mat-icon-button
+                matSuffix
+                type="button"
+                (click)="toggleConfirmPasswordVisibility()"
+                [attr.aria-label]="'Hide password'"
+                [attr.aria-pressed]="hideConfirmPassword()"
+              >
+                <mat-icon>{{ hideConfirmPassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+              </button>
+              <mat-error>{{ getErrorMessage(registerForm, 'confirmPassword') }}</mat-error>
+            </mat-form-field>
+
+            <button
+              mat-raised-button
+              color="primary"
+              type="submit"
+              class="full-width auth-button"
+              [disabled]="!registerForm.valid || loading()"
+            >
+              @if (loading()) {
+              <mat-spinner diameter="20"></mat-spinner>
+              } @else {
+              <span>Registrarse</span>
+              }
+            </button>
+          </form>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+
+    <div class="auth-footer">
+      <p>Codly © 2025</p>
+    </div>
+  </div>
+</div>
